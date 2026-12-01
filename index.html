@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Split PDF Pages &amp; Extract Ranges — FASTPDF</title>
+<meta name="description" content="Split a PDF into separate files or pull out a specific page range, instantly in your browser. No upload, no install, no file size games — just a direct split.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="author" content="FASTPDF">
+<meta name="theme-color" content="#E8234A">
+<link rel="canonical" href="https://fastpdf.io/split-pdf">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="x-default" href="https://fastpdf.io/split-pdf">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fastpdf.io/split-pdf">
+<meta property="og:title" content="Split PDF Pages &amp; Extract Ranges — FASTPDF">
+<meta property="og:description" content="Split a PDF into separate files or pull out a specific page range, instantly in your browser. No upload, no install, no file size games — just a direct split.">
+<meta property="og:image" content="https://fastpdf.io/og-image.png">
+<meta property="og:site_name" content="FASTPDF">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Split PDF Pages &amp; Extract Ranges — FASTPDF">
+<meta name="twitter:description" content="Split a PDF into separate files or pull out a specific page range, instantly in your browser. No upload, no install, no file size games — just a direct split.">
+<meta name="twitter:image" content="https://fastpdf.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/base.d81539c199.css">
+<link rel="stylesheet" href="/assets/css/extra.d81539c199.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Split PDF — FASTPDF","applicationCategory":"Productivity","operatingSystem":"Any (runs in a web browser)","url":"https://fastpdf.io/split-pdf","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Split a PDF into separate files or pull out a specific page range, instantly in your browser. No upload, no install, no file size games — just a direct split."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Split a PDF or Extract Page Ranges","step":[{"@type":"HowToStep","position":1,"name":"Upload your PDF","text":"Drop the PDF you want to split into the tool. FASTPDF reads its page count and shows a thumbnail grid of every page."},{"@type":"HowToStep","position":2,"name":"Choose a split method","text":"Pick whether to extract a specific page range, split at every page (one PDF per page), or split at custom break points you define."},{"@type":"HowToStep","position":3,"name":"Select the pages you want","text":"Click thumbnails to select pages, or type a range like \"1-3, 7, 10-12\" if you need specific, non-sequential pages."},{"@type":"HowToStep","position":4,"name":"Download your file(s)","text":"Click Split. For a single range you'll get one PDF; for multiple output files you'll get a ZIP containing each piece, generated locally with JSZip."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Split PDF upload my document anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is loaded and split locally in your browser using pdf-lib. Nothing is sent over the network — the whole operation happens on your own device."}},{"@type":"Question","name":"What's the difference between splitting and extracting a range?","acceptedAnswer":{"@type":"Answer","text":"Extracting a range produces one new PDF containing just the pages you chose (for example, pages 5 through 12). Splitting into multiple files breaks the document into several separate PDFs, such as one file per page, delivered together as a ZIP."}},{"@type":"Question","name":"Can I select non-consecutive pages, like 1, 4, and 9?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can type a range expression such as \"1, 4, 9-12\" and the tool will extract exactly those pages, in that order, into one output file."}},{"@type":"Question","name":"Will splitting change the quality or formatting of my pages?","acceptedAnswer":{"@type":"Answer","text":"No. Each extracted page keeps its original content, fonts, and image quality — splitting copies the underlying page objects rather than re-rendering them."}},{"@type":"Question","name":"What happens to page numbers or headers already printed on the page?","acceptedAnswer":{"@type":"Answer","text":"They stay exactly as they were, since splitting doesn't add or remove any content — it just separates existing pages. If you want fresh numbering on the split-out file, run it through Add Page Numbers afterward."}},{"@type":"Question","name":"Can I split a password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"You'll need to remove the password first using Unlock PDF (with a password you already know), since the browser has to be able to read the page content before it can split it."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fastpdf.io/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://fastpdf.io/tools"},{"@type":"ListItem","position":3,"name":"Split PDF","item":"https://fastpdf.io/split-pdf"}]}</script>
+
+</head>
+<body class="tool-page">
+<a href="#main" class="skip">Skip to content</a>
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="ni">
+    <a class="logo" href="/" aria-label="FASTPDF Home">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="flex-shrink:0"><rect width="28" height="28" rx="7" fill="#E8234A"/><path d="M8 7h8l5 5v9a1 1 0 01-1 1H8a1 1 0 01-1-1V8a1 1 0 011-1z" fill="white" opacity=".9"/><path d="M16 7l5 5h-4a1 1 0 01-1-1V7z" fill="white" opacity=".6"/><path d="M10 14h8M10 17h5" stroke="#E8234A" stroke-width="1.5" stroke-linecap="round"/></svg>
+      FAST<span>PDF</span>
+    </a>
+    <ul class="nl" role="list">
+      <li class="ndrop">
+        <a href="/tools" class="ndrop-trigger">PDF Tools <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="vertical-align:middle;margin-left:2px"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="ndrop-menu" role="menu">
+          <div class="ndrop-col">
+    <div class="ndrop-head">Organize</div>
+    <a href="/merge-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">🔗</span>Merge PDF</a>
+    <a href="/split-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">✂️</span>Split PDF</a>
+    <a href="/rotate-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">🔄</span>Rotate PDF</a>
+    <a href="/page-numbers-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">🔢</span>Add Page Numbers</a>
+    <a href="/pdf-reader" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">📖</span>PDF Reader</a>
+    <a href="/watermark-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">💧</span>Watermark PDF</a>
+  </div>
+  <div class="ndrop-col">
+    <div class="ndrop-head">Optimize</div>
+    <a href="/compress-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#eff6ff,#dbeafe)">🗜️</span>Compress PDF</a>
+    <a href="/ocr-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#eff6ff,#dbeafe)">🔍</span>OCR PDF</a>
+    <a href="/edit-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#eff6ff,#dbeafe)">✏️</span>Edit PDF</a>
+  </div>
+  <div class="ndrop-col">
+    <div class="ndrop-head">Convert</div>
+    <a href="/pdf-to-word" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">📝</span>PDF to Word</a>
+    <a href="/pdf-to-jpg" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">🖼️</span>PDF to JPG</a>
+    <a href="/pdf-to-excel" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">📊</span>PDF to Excel</a>
+    <a href="/pdf-to-ppt" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">📽️</span>PDF to PowerPoint</a>
+    <a href="/word-to-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">📄</span>Word to PDF</a>
+    <a href="/jpg-to-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">🌄</span>JPG to PDF</a>
+    <a href="/excel-to-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">📈</span>Excel to PDF</a>
+  </div>
+  <div class="ndrop-col">
+    <div class="ndrop-head">Secure</div>
+    <a href="/protect-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fffbeb,#fef3c7)">🔒</span>Protect PDF</a>
+    <a href="/sign-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fffbeb,#fef3c7)">✍️</span>Sign PDF</a>
+    <a href="/unlock-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fffbeb,#fef3c7)">🔓</span>Unlock PDF</a>
+    <a href="/redact-pdf" role="menuitem"><span class="ndi" style="background:linear-gradient(135deg,#fffbeb,#fef3c7)">⬛</span>Redact PDF</a>
+  </div>
+        </div>
+      </li>
+      <li><a href="/tools">All Tools</a></li>
+      <li><a href="/#features">Features</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+    <div class="na">
+      <a href="/tools" class="btn-nc">Start Free</a>
+      <button class="ham" id="ham" aria-label="Toggle menu" aria-expanded="false" aria-controls="mm"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav id="mm" role="navigation" aria-label="Mobile navigation">
+  <div class="mm-section">
+    <div class="mm-head">Organize PDF</div>
+    <a href="/merge-pdf" onclick="cm()">🔗 Merge PDF</a>
+    <a href="/split-pdf" onclick="cm()">✂️ Split PDF</a>
+    <a href="/rotate-pdf" onclick="cm()">🔄 Rotate PDF</a>
+    <a href="/page-numbers-pdf" onclick="cm()">🔢 Add Page Numbers</a>
+    <a href="/pdf-reader" onclick="cm()">📖 PDF Reader</a>
+    <a href="/watermark-pdf" onclick="cm()">💧 Watermark PDF</a>
+  </div>
+  <div class="mm-section">
+    <div class="mm-head">Optimize PDF</div>
+    <a href="/compress-pdf" onclick="cm()">🗜️ Compress PDF</a>
+    <a href="/ocr-pdf" onclick="cm()">🔍 OCR PDF</a>
+    <a href="/edit-pdf" onclick="cm()">✏️ Edit PDF</a>
+  </div>
+  <div class="mm-section">
+    <div class="mm-head">Convert PDF</div>
+    <a href="/pdf-to-word" onclick="cm()">📝 PDF to Word</a>
+    <a href="/pdf-to-jpg" onclick="cm()">🖼️ PDF to JPG</a>
+    <a href="/pdf-to-excel" onclick="cm()">📊 PDF to Excel</a>
+    <a href="/pdf-to-ppt" onclick="cm()">📽️ PDF to PowerPoint</a>
+    <a href="/word-to-pdf" onclick="cm()">📄 Word to PDF</a>
+    <a href="/jpg-to-pdf" onclick="cm()">🌄 JPG to PDF</a>
+    <a href="/excel-to-pdf" onclick="cm()">📈 Excel to PDF</a>
+  </div>
+  <div class="mm-section">
+    <div class="mm-head">Secure PDF</div>
+    <a href="/protect-pdf" onclick="cm()">🔒 Protect PDF</a>
+    <a href="/sign-pdf" onclick="cm()">✍️ Sign PDF</a>
+    <a href="/unlock-pdf" onclick="cm()">🔓 Unlock PDF</a>
+    <a href="/redact-pdf" onclick="cm()">⬛ Redact PDF</a>
+  </div>
+  <div class="md"></div>
+  <a href="/tools" onclick="cm()">🧰 All Tools</a>
+  <a href="/#features" onclick="cm()">⚡ Features</a>
+  <a href="/blog" onclick="cm()">📰 Blog</a>
+  <a href="/about" onclick="cm()">ℹ️ About</a>
+</nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol>
+    <li><a href="/">Home</a></li><li class="sep">›</li>
+    <li><a href="/tools">All Tools</a></li><li class="sep">›</li>
+    <li aria-current="page">Split PDF</li>
+  </ol></div></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fastpdf.io/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://fastpdf.io/tools"},{"@type":"ListItem","position":3,"name":"Split PDF","item":"https://fastpdf.io/split-pdf"}]}</script>
+<section class="thero">
+  <div class="wrap">
+  <div class="eye">📂 Organize</div>
+  <h1 class="sh">Split a PDF or Extract Page Ranges</h1>
+  <p class="ss">Split PDF breaks one document into smaller pieces — pull out a single page, extract a range like pages 5-12, or split every page into its own file. It all runs locally in your browser, so a confidential contract or report never has to leave your computer just to be divided up.</p>
+  <div class="chips">
+    <span class="chip">🔒 Runs in your browser</span>
+    <span class="chip">🆓 Free, no sign-up</span>
+    <span class="chip">🚫 No watermark</span>
+  </div></div>
+</section>
+
+<section class="sec" id="tool-wrap">
+  <div class="wrap"><div id="tool-app" class="tapp" data-tool="split" data-name="Split PDF" data-button="Download your file(s)">
+    <noscript><p>This tool needs JavaScript enabled in your browser to run — all processing happens locally on your device.</p></noscript>
+    <div class="tool-loading">Loading Split PDF…</div>
+  </div>
+  <p class="note">Runs entirely in your browser using pdf-lib. Splitting very large PDFs (1,000+ pages) can take a few extra seconds on slower devices.</p></div>
+</section>
+<script src="/assets/js/app.js?v=d81539c199" type="module"></script>
+
+<section class="sec bg2">
+  <div class="wrap">
+  <h2 class="sh2">How to Split a PDF or Extract Page Ranges</h2>
+  <div class="hg">
+  <div class="hc"><div class="hn">1</div><h4>Upload your PDF</h4><p>Drop the PDF you want to split into the tool. FASTPDF reads its page count and shows a thumbnail grid of every page.</p></div>
+  <div class="hc"><div class="hn">2</div><h4>Choose a split method</h4><p>Pick whether to extract a specific page range, split at every page (one PDF per page), or split at custom break points you define.</p></div>
+  <div class="hc"><div class="hn">3</div><h4>Select the pages you want</h4><p>Click thumbnails to select pages, or type a range like &quot;1-3, 7, 10-12&quot; if you need specific, non-sequential pages.</p></div>
+  <div class="hc"><div class="hn">4</div><h4>Download your file(s)</h4><p>Click Split. For a single range you&#39;ll get one PDF; for multiple output files you&#39;ll get a ZIP containing each piece, generated locally with JSZip.</p></div>
+  </div></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+  <h2 class="sh2">Why Use This Tool</h2>
+  <div class="fg">
+  <div class="fc"><div class="fci">🔒</div><div class="fct">No upload required</div><div class="fcd">Your PDF is parsed and split using pdf-lib directly in your browser tab — the file content never touches a server.</div></div>
+  <div class="fc"><div class="fci">🎯</div><div class="fct">Precise page selection</div><div class="fcd">Pick exact pages visually with thumbnails, or type ranges for fast selection on long documents.</div></div>
+  <div class="fc"><div class="fci">📦</div><div class="fct">Batch output as ZIP</div><div class="fcd">Splitting into many files packages them into a single ZIP download so you&#39;re not saving dozens of files one at a time.</div></div>
+  <div class="fc"><div class="fci">⚡</div><div class="fct">Instant on any length</div><div class="fcd">Because nothing uploads, splitting a 300-page report is just as fast to start as splitting a 3-page one.</div></div>
+  <div class="fc"><div class="fci">💻</div><div class="fct">Cross-platform</div><div class="fcd">Works in any modern desktop or mobile browser, with no software to download.</div></div>
+  </div></div>
+</section>
+
+<section class="sec bg2" id="about-tool">
+  <div class="wrap"><article><h2>How Splitting Works Under the Hood</h2>
+<p>A PDF file isn&#39;t really one solid block of content — it&#39;s a structured document made of a cross-reference table and individual page objects, each pointing to its own content stream, fonts, and images. Split PDF takes advantage of that structure: using pdf-lib in your browser, it opens the original file, copies only the page objects you selected into one or more brand-new PDF documents, and re-serializes each one as its own downloadable file. Because it&#39;s copying structured objects rather than re-rendering pixels, the output pages look identical to the originals — same fonts, same image resolution, same text selectability.</p>
+<p>When you ask for multiple output files (say, splitting a 10-page PDF into 10 separate one-page files), the browser builds all ten PDFs in memory and then packages them together into a single ZIP archive using JSZip, so you get one download instead of ten separate save dialogs.</p>
+<h2>A Real Walkthrough: Extracting an Invoice From a Batch Scan</h2>
+<p>Imagine your accountant emailed back a 40-page PDF that&#39;s really twelve different vendor invoices scanned back-to-back during a single scanning session. You need just invoice #7, which happens to be on pages 18-19. Open Split PDF, upload the 40-page file, and switch to thumbnail view. Scroll to pages 18 and 19, click to select both, and either extract that range directly or use the type-in range field with &quot;18-19&quot;. Download the result — a clean two-page PDF you can forward or file without sending your accountant&#39;s entire batch scan.</p>
+<h2>Tips for Clean Splits</h2>
+<ul>
+<li><strong>Use thumbnails for anything under ~50 pages.</strong> Visually confirming you&#39;re grabbing the right pages is faster and less error-prone than guessing page numbers from a document outline.</li>
+<li><strong>Use range syntax for long documents.</strong> For a 200-page report, typing &quot;45-60&quot; is much quicker than scrolling through thumbnails to find and click each page.</li>
+<li><strong>Split into individual pages when you need to reorder later.</strong> If your end goal is actually a different page order rather than separate files, it&#39;s often easier to split into single pages, then use Merge PDF to reassemble them in the order you want.</li>
+</ul>
+<h2>Common Mistakes</h2>
+<p>The most frequent mix-up is off-by-one errors in page ranges — remember that &quot;page 5&quot; means the fifth page as displayed in the viewer, which may not match a printed page number if the document has an unnumbered cover page or front matter. Always check the thumbnail preview, not just the stated page count. Another common issue: people try to split a file that&#39;s actually a single scanned image saved as a PDF with no real page breaks where they expect them — if your &quot;pages&quot; look identical or blank after splitting, double check in the PDF Reader that the source file actually has the page count and content you think it does before splitting again.</p>
+</article>
+  <div class="limits"><strong>Good to know:</strong><ul><li>Splitting a document into many individual files relies on your browser&#39;s memory to build the ZIP, so extremely long documents (1,000+ pages) split into one-file-per-page may be slow on low-memory devices.</li><li>Password-protected PDFs must be unlocked before they can be split.</li></ul></div></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+  <h2 class="sh2">Who Uses Split PDF</h2>
+  <ul class="usecases">
+  <li>Pulling your own chapter out of a multi-author PDF report</li>
+  <li>Separating a scanned batch of invoices into individual files</li>
+  <li>Extracting just the signature page from a long legal contract</li>
+  <li>Breaking a large textbook PDF into per-chapter files for easier reading</li>
+  <li>Removing a single blank or duplicate page from a scanned document</li>
+  <li>Dividing a combined exam answer sheet back into individual student submissions</li>
+  </ul></div>
+</section>
+
+<section class="sec bg2" id="faq">
+  <div class="wrap">
+  <h2 class="sh2">Frequently Asked Questions</h2>
+  <div class="fqw">
+  <details class="fqi" open><summary class="fqq">Does Split PDF upload my document anywhere?<span class="fqc">⌄</span></summary><div class="fqa"><p>No. The PDF is loaded and split locally in your browser using pdf-lib. Nothing is sent over the network — the whole operation happens on your own device.</p></div></details>
+  <details class="fqi"><summary class="fqq">What&#39;s the difference between splitting and extracting a range?<span class="fqc">⌄</span></summary><div class="fqa"><p>Extracting a range produces one new PDF containing just the pages you chose (for example, pages 5 through 12). Splitting into multiple files breaks the document into several separate PDFs, such as one file per page, delivered together as a ZIP.</p></div></details>
+  <details class="fqi"><summary class="fqq">Can I select non-consecutive pages, like 1, 4, and 9?<span class="fqc">⌄</span></summary><div class="fqa"><p>Yes. You can type a range expression such as &quot;1, 4, 9-12&quot; and the tool will extract exactly those pages, in that order, into one output file.</p></div></details>
+  <details class="fqi"><summary class="fqq">Will splitting change the quality or formatting of my pages?<span class="fqc">⌄</span></summary><div class="fqa"><p>No. Each extracted page keeps its original content, fonts, and image quality — splitting copies the underlying page objects rather than re-rendering them.</p></div></details>
+  <details class="fqi"><summary class="fqq">What happens to page numbers or headers already printed on the page?<span class="fqc">⌄</span></summary><div class="fqa"><p>They stay exactly as they were, since splitting doesn&#39;t add or remove any content — it just separates existing pages. If you want fresh numbering on the split-out file, run it through Add Page Numbers afterward.</p></div></details>
+  <details class="fqi"><summary class="fqq">Can I split a password-protected PDF?<span class="fqc">⌄</span></summary><div class="fqa"><p>You&#39;ll need to remove the password first using Unlock PDF (with a password you already know), since the browser has to be able to read the page content before it can split it.</p></div></details>
+  </div></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+  <h2 class="sh2">Related Tools</h2>
+  <div class="tg">
+  <div class="tc" role="listitem" data-cat="organize">
+    <a href="/merge-pdf" style="text-decoration:none;color:inherit;display:contents">
+      <div class="tiw" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">🔗</div>
+      <div class="tn">Merge PDF</div>
+      <div class="td">Combine multiple PDF files into one document in your browser, in any order you choose.</div>
+      <div class="tct">Use Tool <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </a>
+  </div>
+  <div class="tc" role="listitem" data-cat="organize">
+    <a href="/rotate-pdf" style="text-decoration:none;color:inherit;display:contents">
+      <div class="tiw" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">🔄</div>
+      <div class="tn">Rotate PDF</div>
+      <div class="td">Rotate one page or every page in a PDF by 90, 180, or 270 degrees, right in your browser.</div>
+      <div class="tct">Use Tool <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </a>
+  </div>
+  <div class="tc" role="listitem" data-cat="organize">
+    <a href="/page-numbers-pdf" style="text-decoration:none;color:inherit;display:contents">
+      <div class="tiw" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">🔢</div>
+      <div class="tn">Add Page Numbers</div>
+      <div class="td">Add page numbers to every page of a PDF with a custom position, style, and starting number.</div>
+      <div class="tct">Use Tool <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </a>
+  </div>
+  <div class="tc" role="listitem" data-cat="organize">
+    <a href="/pdf-reader" style="text-decoration:none;color:inherit;display:contents">
+      <div class="tiw" style="background:linear-gradient(135deg,#fff0f3,#ffe4ec)">📖</div>
+      <div class="tn">PDF Reader</div>
+      <div class="td">View, zoom, search, and print any PDF directly in your browser, with no software to install.</div>
+      <div class="tct">Use Tool <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </a>
+  </div>
+  </div></div>
+</section>
+
+<section id="cta">
+  <h2>Try Split PDF Now</h2>
+  <p>Free, in your browser, no sign-up.</p>
+  <a class="cbtn" href="#tool-wrap">Scroll to Tool ↑</a>
+</section>
+</main>
+<footer>
+  <div class="fwrap">
+    <div class="ftop">
+      <div class="fbrand">
+        <div class="flogo">FASTPDF</div>
+        <p class="fab">Free PDF tools that run entirely in your browser. Your files are never uploaded to a server — everything happens on your own device.</p>
+      </div>
+      <div class="fcol">
+    <h5 class="fh">Organize</h5>
+    <a href="/merge-pdf">Merge PDF</a>
+    <a href="/split-pdf">Split PDF</a>
+    <a href="/rotate-pdf">Rotate PDF</a>
+    <a href="/page-numbers-pdf">Add Page Numbers</a>
+    <a href="/pdf-reader">PDF Reader</a>
+    <a href="/watermark-pdf">Watermark PDF</a>
+  </div>
+  <div class="fcol">
+    <h5 class="fh">Optimize</h5>
+    <a href="/compress-pdf">Compress PDF</a>
+    <a href="/ocr-pdf">OCR PDF</a>
+    <a href="/edit-pdf">Edit PDF</a>
+  </div>
+  <div class="fcol">
+    <h5 class="fh">Convert</h5>
+    <a href="/pdf-to-word">PDF to Word</a>
+    <a href="/pdf-to-jpg">PDF to JPG</a>
+    <a href="/pdf-to-excel">PDF to Excel</a>
+    <a href="/pdf-to-ppt">PDF to PowerPoint</a>
+    <a href="/word-to-pdf">Word to PDF</a>
+    <a href="/jpg-to-pdf">JPG to PDF</a>
+  </div>
+  <div class="fcol">
+    <h5 class="fh">Secure</h5>
+    <a href="/protect-pdf">Protect PDF</a>
+    <a href="/sign-pdf">Sign PDF</a>
+    <a href="/unlock-pdf">Unlock PDF</a>
+    <a href="/redact-pdf">Redact PDF</a>
+  </div>
+    </div>
+    <div class="fbot">
+      <div class="fcopy">&copy; 2026 FASTPDF. All rights reserved.</div>
+      <div class="fseo">
+        <a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="btt" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="/assets/js/site.d81539c199.js" type="module"></script>
+</body>
+</html>
