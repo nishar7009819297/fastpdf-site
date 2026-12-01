@@ -1,0 +1,42 @@
+{
+  "titleCore": "Convert PDF to JPG Online Free",
+  "metaDescription": "Turn PDF pages into high-resolution JPG or PNG images, right in your browser. No upload, no watermark — download each page as an image instantly.",
+  "h1": "Convert PDF to JPG",
+  "intro": "PDF to JPG renders every page of your PDF into a high-resolution image file, ready to drop into a presentation, post online, or send to someone who just wants to see the pages rather than open a PDF. It runs locally in your browser using pdf.js, so nothing is uploaded in the process.",
+  "steps": [
+    { "title": "Upload your PDF", "text": "Drop in the file whose pages you want as images. A thumbnail preview of each page appears." },
+    { "title": "Choose format and quality", "text": "Pick JPG or PNG, and select an output resolution or quality level depending on how sharp you need the images to be." },
+    { "title": "Select which pages to export", "text": "Export every page, or select only the specific ones you need." },
+    { "title": "Download your images", "text": "For a single page you get one image file directly; for multiple pages, FASTPDF packages everything into a ZIP using JSZip." }
+  ],
+  "features": [
+    { "icon": "🔒", "title": "No upload required", "text": "Pages are rendered to images locally using pdf.js — your PDF never leaves your browser." },
+    { "icon": "🖼️", "title": "High-resolution output", "text": "Choose a higher resolution setting for crisp images suitable for printing or zooming in, not just small web thumbnails." },
+    { "icon": "🎚️", "title": "JPG or PNG", "text": "Pick JPG for smaller file sizes or PNG when you need a lossless image, such as for a page with sharp text or line art." },
+    { "icon": "📦", "title": "Batch export as ZIP", "text": "Converting many pages at once bundles them into one convenient ZIP download instead of dozens of individual files." },
+    { "icon": "⚡", "title": "Fast, no queue", "text": "Conversion starts immediately since there's no server-side processing line to wait in." }
+  ],
+  "useCases": [
+    "Pulling a single page out of a PDF to drop into a slide deck or document",
+    "Creating image previews of a PDF for a website or product listing",
+    "Converting a scanned page into an image to attach to a support ticket",
+    "Turning a PDF design proof into images for a client to comment on directly",
+    "Extracting a diagram or chart from a PDF report as a standalone image"
+  ],
+  "faqs": [
+    { "q": "Does PDF to JPG upload my document?", "a": "No. Each page is rendered to an image locally using pdf.js directly in your browser. The PDF's content is never sent to a server." },
+    { "q": "Should I choose JPG or PNG?", "a": "Choose JPG for smaller file sizes, which works well for most pages, especially ones with photos or scanned content. Choose PNG when you need lossless quality — for example, pages with sharp text, diagrams, or line art where JPG's compression artifacts would be more noticeable." },
+    { "q": "Can I control the resolution of the output images?", "a": "Yes. Higher resolution settings produce larger, sharper images suitable for printing or zooming in, while lower settings produce smaller files better suited for quick previews or web use." },
+    { "q": "Will text in the image still be selectable?", "a": "No. Once a page is rendered to JPG or PNG, it becomes a flat image — there's no text layer, so nothing is selectable or searchable in the output image file, even if the original PDF page had selectable text." },
+    { "q": "Can I convert just one page instead of the whole document?", "a": "Yes. Select only the specific pages you want converted, and only those will be exported." },
+    { "q": "Is there a limit on how many pages I can convert at once?", "a": "No fixed limit, but converting a very large number of pages at high resolution requires more browser memory to render and package into a ZIP, so performance depends on your device." }
+  ],
+  "article": "## How Pages Become Images\n\nPDF to JPG uses **pdf.js**, the same rendering engine behind the PDF Reader, to draw each page onto an HTML canvas at the resolution you choose, then reads the pixel data off that canvas and encodes it as a JPG or PNG file. This is essentially the same process your browser uses internally just to *display* a PDF on screen — PDF to JPG simply captures that rendered output as a standalone image file instead of (or in addition to) showing it in a viewer. Because rendering happens locally, resolution and quality choices are limited only by your device's memory and processing power, not by a server-imposed cap.\n\nThe resolution setting matters more than it might seem. A PDF page rendered at a low resolution for quick on-screen viewing will look pixelated if you then try to print it large or zoom in closely; rendering at a higher resolution (more pixels per inch of the original page) produces a sharper image but a larger file. For most purposes — slides, web use, quick sharing — a moderate resolution looks great. For printing or detailed inspection of a diagram, go higher.\n\n## A Real Walkthrough: Pulling a Chart Into a Presentation\n\nSuppose a 20-page quarterly report PDF has one page with a chart you want to drop into a slide deck, but you don't have access to the original chart-making software or data. Open PDF to JPG, upload the report, and scroll the thumbnail grid to find that specific page. Select just that page, choose PNG (since it's a chart with crisp lines and text rather than a photo — PNG will avoid JPG's compression artifacts around sharp edges), and set a higher resolution so it looks sharp even if you need to enlarge it on a projector. Download the single image and insert it directly into your slide.\n\n## Tips for Better Results\n\n- **Use PNG for text, diagrams, and charts; JPG for photos and scans.** PNG's lossless compression keeps sharp edges clean, while JPG's lossy compression is more efficient for photographic content and barely noticeable there.\n- **Match resolution to your end use.** Web or slide use rarely needs more than a moderate resolution; print or close-up zooming benefits from a higher setting, at the cost of a larger file.\n- **Batch-export similar pages together** and adjust settings between batches if some pages are mostly text (lower resolution is fine) and others are detailed diagrams (worth bumping resolution up).\n\n## Common Mistakes and Limitations\n\nA common misunderstanding is expecting the resulting image to still have selectable or searchable text — once rendered to JPG or PNG, a page is a flat grid of pixels with no underlying text information at all, even if the original PDF page had perfectly selectable text. If you need the text to remain selectable in some form, keep the original PDF or convert to Word instead. Another common issue is choosing too low a resolution for a page that's later printed or projected large — the pixelation only becomes obvious after the fact, so when in doubt, lean toward a higher resolution setting, especially for a page you know will end up printed or shown on a big screen.",
+  "limits": [
+    "Rendering very large numbers of pages at high resolution requires significant browser memory and depends on your device's performance.",
+    "Output images have no selectable or searchable text, even if the source PDF page did.",
+    "Image quality is capped by the resolution you choose; low settings will look pixelated if enlarged later."
+  ],
+  "keywords": ["pdf to jpg", "convert pdf to image", "pdf to png online", "pdf page to image free", "pdf to jpg converter", "export pdf pages as images"],
+  "related": ["jpg-to-pdf", "pdf-to-ppt", "pdf-reader", "compress-pdf"]
+}

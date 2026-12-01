@@ -1,0 +1,44 @@
+{
+  "titleCore": "Edit PDF Online — Add Text & Shapes",
+  "metaDescription": "Add text, highlights, shapes, and images to any PDF in your browser. Free, no sign-up, no upload — edits are drawn locally and never leave your device.",
+  "h1": "Edit a PDF Online",
+  "intro": "Edit PDF lets you add new text boxes, highlights, shapes, and images on top of any PDF page, directly in your browser. It's ideal for filling in a note, marking up a document, or adding a label — all processed locally with pdf-lib, with nothing uploaded to a server.",
+  "steps": [
+    { "title": "Upload your PDF", "text": "Drop in the document you want to mark up. It opens in a page-by-page editing view." },
+    { "title": "Choose a tool", "text": "Pick text, highlight, shape (rectangle, circle, arrow, line), or image from the toolbar." },
+    { "title": "Place and style your addition", "text": "Click or drag on the page to add your element, then adjust its color, size, font, or opacity using the side panel." },
+    { "title": "Repeat across pages as needed", "text": "Navigate between pages and add as many elements as you need — each page keeps its own set of additions." },
+    { "title": "Save and download", "text": "Click Save. FASTPDF flattens your additions into the page content and gives you the edited PDF to download." }
+  ],
+  "features": [
+    { "icon": "🔒", "title": "No upload required", "text": "All edits are drawn and saved locally using pdf-lib in your browser — your document is never sent to a server." },
+    { "icon": "✏️", "title": "Multiple annotation types", "text": "Add text boxes, highlights, shapes, and images without needing separate tools for each." },
+    { "icon": "🎨", "title": "Full styling control", "text": "Adjust color, font size, line thickness, and opacity to match how you want your additions to look." },
+    { "icon": "📄", "title": "Page-by-page editing", "text": "Navigate freely between pages and build up a different set of annotations on each one." },
+    { "icon": "⚡", "title": "No install, instant start", "text": "Runs in your browser the moment you open a file — no plugin or desktop app required." }
+  ],
+  "useCases": [
+    "Filling in a simple form that doesn't have fillable fields, by typing text directly onto it",
+    "Highlighting key clauses in a contract before a meeting",
+    "Adding a \"DRAFT\" or reviewer comment stamp to a document",
+    "Marking up a floor plan or diagram with arrows and labels",
+    "Dropping a logo or signature image onto a cover page",
+    "Annotating a scanned form with handwritten-style notes before sending it back"
+  ],
+  "faqs": [
+    { "q": "Does editing my PDF upload it anywhere?", "a": "No. Edit PDF uses pdf-lib to add and render your annotations directly in your browser. Your file and everything you add to it stay on your device throughout the process." },
+    { "q": "Can I edit the PDF's existing text, like fixing a typo in the original document?", "a": "No — Edit PDF adds new elements on top of the existing page; it doesn't rewrite or modify the PDF's original underlying text. If the typo is in the source document's actual text layer, you'd need to edit the original file in the program that created it (like Word) and re-export to PDF, or cover the area with a white shape and add corrected text on top as a workaround." },
+    { "q": "Can I delete something I've already added?", "a": "Yes, as long as you haven't saved and downloaded yet — select any element you've added and remove it, or undo your last action. Once you've downloaded a flattened copy, those additions become part of the page content and can't be selectively removed from that specific file anymore." },
+    { "q": "Can I add an image, like a logo or a stamp?", "a": "Yes. Use the image tool to upload a JPG or PNG and place it anywhere on the page, resizing it as needed." },
+    { "q": "Is this the same as filling out a PDF form?", "a": "Not quite. Edit PDF is for adding free-form text, shapes, and images anywhere on the page. If your PDF has genuine interactive form fields (the kind you can tab between), filling those in works somewhat differently than placing a new text box — check whether your document actually has fillable fields first." },
+    { "q": "Will my edits look different when the PDF is opened in another program?", "a": "No. Once saved, your additions are written directly into the page content, the same way any other PDF content is stored, so they'll display consistently in any standard PDF viewer, not just FASTPDF's own reader." }
+  ],
+  "article": "## What Edit PDF Can and Can't Do\n\nEdit PDF is an annotation tool, not a PDF content rewriter. Using pdf-lib in your browser, it lets you draw new elements — text boxes, highlight rectangles, shapes like lines and arrows, and images — directly onto a copy of each page, and then \"flattens\" those additions into the page's content stream when you save. That last step matters: once flattened, your annotations become a permanent part of the page, viewable in any standard PDF reader, not just a proprietary overlay that only FASTPDF understands.\n\nWhat it deliberately doesn't do is rewrite the PDF's pre-existing text or images. If a contract has a typo in paragraph three, Edit PDF can't reach into that paragraph and fix the actual character data — that kind of editing requires access to the original source document (the Word file, design file, or whatever created the PDF) and isn't something any browser-based tool can safely do to an arbitrary PDF's existing content without breaking its layout. What you *can* do as a practical workaround is cover the mistake with a white rectangle shape and place corrected text on top — which looks right visually, even though the old text technically still exists underneath the white box (worth knowing if this matters for a redaction-sensitive document — in that case, use Redact PDF instead, which actually flattens pages to remove the underlying content).\n\n## A Real Walkthrough: Marking Up a Lease for Review\n\nSuppose a landlord sent you a lease as a plain PDF, and you want to highlight the renewal clause, circle the deposit amount, and add a note asking about a missing signature line before replying. Open Edit PDF and upload the lease. Switch to the highlight tool, drag across the renewal clause paragraph, and pick a yellow highlight. Switch to the shape tool, choose an oval/circle, and draw around the deposit figure in red. Then use the text tool to click near the signature area and type \"Missing landlord signature?\" in a contrasting color. Save and download — you now have a marked-up copy to send back or discuss on a call, with your questions visible directly on the relevant pages instead of in a separate email.\n\n## Tips for Clean-Looking Edits\n\n- **Use highlight for referencing existing text, shapes for pointing at specific spots.** A highlight draws attention to a passage; an arrow or circle is clearer for pointing at a number, signature line, or diagram element.\n- **Keep font sizes consistent with the document's own text** when adding notes, so your additions look intentional rather than like an afterthought — usually 10-12pt matches most standard documents reasonably well.\n- **Zoom in before placing small annotations.** Precisely circling a small dollar figure or initial box is much easier at a higher zoom level than trying to eyeball it at a fit-to-page view.\n\n## Common Mistakes\n\nThe most frequent misunderstanding is expecting Edit PDF to behave like a word processor that can reflow or rewrite the document's original paragraphs — it's an annotation layer, not a text editor for existing content. The second common mistake is using it for genuine redaction: covering sensitive text with an opaque rectangle through Edit PDF only hides it visually, and the original text can still be selected or extracted from underneath in some viewers unless the page is actually flattened to an image. For real redaction where recoverability matters, always use the dedicated Redact PDF tool instead, which is built specifically to permanently remove — not just visually cover — the underlying content.",
+  "limits": [
+    "Only adds new content on top of the page; it cannot modify or rewrite the PDF's existing underlying text or images.",
+    "Not a substitute for Redact PDF — covering text with a shape does not guarantee the underlying text is removed.",
+    "Not designed for filling genuine interactive PDF form fields with complex validation."
+  ],
+  "keywords": ["edit pdf online", "add text to pdf", "pdf editor free", "highlight pdf online", "annotate pdf", "add image to pdf", "mark up pdf online"],
+  "related": ["sign-pdf", "redact-pdf", "watermark-pdf", "pdf-reader"]
+}

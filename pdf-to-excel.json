@@ -1,0 +1,42 @@
+{
+  "titleCore": "Convert PDF to Excel (.xlsx) Free",
+  "metaDescription": "Extract tables from a PDF into an editable Excel spreadsheet, right in your browser. Works locally with no upload — best on clean, tabular PDFs.",
+  "h1": "Convert PDF to Excel",
+  "intro": "PDF to Excel pulls table-like data out of a PDF and rebuilds it as an editable .xlsx spreadsheet, so you can sort, calculate, and reformat numbers that were previously locked inside a flat document. The whole process runs in your browser by analyzing text positions — no upload, no account.",
+  "steps": [
+    { "title": "Upload your PDF", "text": "Drop in the PDF containing the table or tables you want converted." },
+    { "title": "Let the tool detect tables", "text": "FASTPDF analyzes the column alignment and spacing of text on each page to identify table-like regions." },
+    { "title": "Review the detected data", "text": "A preview shows the data as it will appear in the spreadsheet, so you can confirm columns and rows lined up the way you expect." },
+    { "title": "Download your .xlsx file", "text": "Download the spreadsheet and open it in Excel, Google Sheets, or LibreOffice Calc to sort, filter, or calculate with the data." }
+  ],
+  "features": [
+    { "icon": "🔒", "title": "No upload needed", "text": "Table detection and spreadsheet generation happen locally in your browser — your PDF is never sent to a server." },
+    { "icon": "📊", "title": "Real editable cells", "text": "Extracted data lands in genuine spreadsheet cells you can sort, filter, and run formulas on, not an image of a table." },
+    { "icon": "🧮", "title": "Column detection by position", "text": "Identifies table columns based on how text is actually aligned on the page, rather than guessing from visual lines alone." },
+    { "icon": "⚡", "title": "Fast local processing", "text": "No server queue — conversion happens as soon as you upload, directly on your device." },
+    { "icon": "💻", "title": "Standard spreadsheet output", "text": "Produces a standard .xlsx file compatible with Excel, Google Sheets, and LibreOffice Calc." }
+  ],
+  "useCases": [
+    "Pulling a pricing table out of a vendor's PDF quote into a spreadsheet for comparison",
+    "Extracting financial figures from a scanned or exported PDF report for analysis",
+    "Converting a PDF-based data sheet into Excel to run calculations on the numbers",
+    "Getting a PDF schedule or roster into a sortable, filterable spreadsheet",
+    "Pulling survey results from a PDF export into Excel for charting"
+  ],
+  "faqs": [
+    { "q": "Does PDF to Excel upload my file to extract tables?", "a": "No. The conversion analyzes your PDF's text layout and builds the spreadsheet entirely in your browser. Your file is never transmitted to a server." },
+    { "q": "What kind of PDFs does this work best on?", "a": "Clean, simple tables with consistent columns and clear spacing — things like invoices, price lists, and basic data exports — convert most reliably, because the tool identifies columns from how text lines up on the page." },
+    { "q": "Will it work on complex tables with merged cells?", "a": "Not reliably. Merged cells, nested sub-tables, and irregular column counts across rows are genuinely difficult to infer from text position alone, and results on this kind of layout aren't guaranteed to be accurate. Always review the output carefully for these cases." },
+    { "q": "Can it extract a table from a scanned PDF?", "a": "Only if the scanned PDF already has a text layer — for a pure image scan with no text, run OCR PDF first so there's actual text for the tool to analyze and position into columns." },
+    { "q": "What happens to text on the page that isn't part of a table?", "a": "Non-tabular text, like a page title or a paragraph above a table, is generally handled separately from the detected table data rather than being forced into spreadsheet columns, though you should review the output to confirm nothing unexpected was pulled in." },
+    { "q": "Can I convert multiple tables from the same PDF?", "a": "Yes, if a PDF contains multiple distinct tables across its pages, the tool attempts to detect each one; review the resulting sheet or sheets to confirm each table landed where expected." }
+  ],
+  "article": "## How Table Detection Works Without a Real Grid\n\nUnlike a spreadsheet or an HTML table, a PDF has no native concept of rows and columns — a table in a PDF is just text positioned to *look* like a grid, with no structural markup saying \"this is a table\" or \"this cell belongs to that row.\" PDF to Excel reconstructs that grid by analyzing the x-coordinate of every text fragment on the page: when it finds several consecutive lines where text consistently starts at the same handful of horizontal positions, it infers those positions are column boundaries, and groups the text accordingly into rows and columns. That reconstructed grid is then written into real spreadsheet cells in a .xlsx file, generated locally in your browser.\n\nThis column-position approach works very well for the kind of tables most business documents actually contain — invoices, price sheets, simple data exports — where each column's text reliably starts in roughly the same place from row to row. It becomes much harder on tables with merged cells (where a single cell spans what would otherwise be two columns), tables with wildly inconsistent spacing, or multi-level headers, because there's no structural information to disambiguate those cases — only visual position, which can be genuinely ambiguous.\n\n## A Real Walkthrough: Extracting a Vendor Price List\n\nSuppose a supplier sends you their current pricing as a PDF: a simple table with columns for SKU, description, unit price, and minimum order quantity, spanning three pages. Upload the PDF to PDF to Excel. Because the layout is consistent — same four columns in the same horizontal positions on every page — the tool should detect it cleanly as one continuous table across all three pages. Review the preview to confirm numbers landed in the right columns (prices under \"unit price,\" not accidentally merged with the description text), then download the .xlsx. From there, you can sort by price, filter by SKU, or paste the data into your own comparison spreadsheet alongside quotes from other vendors — something that's effectively impossible to do efficiently with the data still locked inside a PDF.\n\n## Tips for Reliable Extraction\n\n- **Simple, consistent tables convert best.** A table where every row has the same number of columns in the same positions is the ideal case for this kind of position-based detection.\n- **Check numeric columns carefully.** Numbers are the most important thing to verify in the preview, since a misaligned decimal or a number accidentally merged into the wrong column can silently throw off calculations downstream.\n- **Run OCR first if the PDF is a scan.** Without an existing text layer, there's no text position data to analyze at all — OCR PDF needs to add one before table extraction has anything to work with.\n\n## Common Mistakes and Limitations\n\nThe most common disappointment comes from trying this on genuinely complex tables — multi-level headers, merged cells spanning multiple rows or columns, or tables with inconsistent row structures (some rows with 4 columns, others with 6). These layouts are hard even for dedicated table-extraction software to parse perfectly, and FASTPDF's position-based approach, while solid for clean tables, isn't guaranteed to untangle every edge case correctly — always review the output row by row for anything unusually complex rather than trusting it blindly. The second common mistake is forgetting that a scanned PDF needs OCR first — without a text layer, PDF to Excel has nothing to analyze and will produce an empty or nonsensical result.",
+  "limits": [
+    "Works best on clean, simple tables with consistent column alignment; merged cells or irregular layouts are not guaranteed to extract correctly.",
+    "Scanned PDFs need OCR PDF run first to add a text layer before any table data can be detected.",
+    "Always review extracted numeric data carefully before relying on it for calculations."
+  ],
+  "keywords": ["pdf to excel", "pdf to xlsx converter", "extract table from pdf", "convert pdf table to spreadsheet", "pdf to excel online free", "pdf table extractor"],
+  "related": ["pdf-to-word", "excel-to-pdf", "ocr-pdf", "pdf-to-ppt"]
+}

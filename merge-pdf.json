@@ -1,0 +1,42 @@
+{
+  "titleCore": "Merge PDF Files Online Free",
+  "metaDescription": "Combine PDFs in seconds, right in your browser. Reorder pages, merge in any order, and download instantly — your files never leave your device.",
+  "h1": "Merge PDF Files Online",
+  "intro": "Need to combine a few PDFs into a single document? FASTPDF's Merge tool lets you drag in as many files as you like, put them in whatever order you need, and download one combined PDF — free, with no account and no upload, since everything happens right in your browser.",
+  "steps": [
+    { "title": "Add your PDF files", "text": "Drag and drop two or more PDFs into the upload area, or click to browse your device. You can add more files at any point before merging." },
+    { "title": "Reorder the files", "text": "Drag each file's thumbnail into the order you want the final document to read. The first file in the list becomes the first pages of the merged PDF." },
+    { "title": "Merge and download", "text": "Click \"Merge PDFs.\" FASTPDF stitches every page together in your browser and gives you a single combined file to download immediately." },
+    { "title": "Double-check the result", "text": "Open the merged file in the built-in PDF Reader to confirm page order and that nothing was left out before you send it on." }
+  ],
+  "features": [
+    { "icon": "🔒", "title": "Files stay on your device", "text": "Merging happens with JavaScript in your browser tab. Your PDFs are never sent to a server, so there's nothing to leak or store." },
+    { "icon": "⚡", "title": "No waiting on uploads", "text": "Because there's no transfer involved, merging starts the instant you drop your files in, even for large documents." },
+    { "icon": "🔢", "title": "Unlimited files", "text": "Combine two PDFs or twenty — there's no artificial cap, no watermark, and no daily limit on how many times you merge." },
+    { "icon": "🖱️", "title": "Drag-to-reorder", "text": "Visually arrange file order with thumbnails instead of renaming files or guessing at alphabetical sorting." },
+    { "icon": "💻", "title": "Works on any device", "text": "Merge PDF runs in any modern browser on Windows, Mac, Linux, Chromebook, or mobile — no software install required." }
+  ],
+  "useCases": [
+    "Combining scanned receipts into one expense report",
+    "Joining multiple chapter PDFs into a single ebook or manuscript",
+    "Merging a cover letter with a resume before applying for a job",
+    "Assembling signed contract pages that were scanned separately",
+    "Putting together a multi-vendor quote packet for a client",
+    "Stitching together separately scanned pages of a long paper document"
+  ],
+  "faqs": [
+    { "q": "Is my file uploaded to a server when I merge PDFs?", "a": "No. FASTPDF's Merge tool runs entirely in your browser using JavaScript and the pdf-lib library. Your files are read locally, combined locally, and the result is generated locally — nothing is ever transmitted anywhere." },
+    { "q": "Is there a limit to how many PDFs I can merge at once?", "a": "There's no hard limit built into the tool. In practice, the number of files and total page count you can merge comfortably depends on your device's available memory, since the whole process happens on your machine rather than a remote server." },
+    { "q": "Can I change the order of pages after merging?", "a": "Yes — reorder the files before merging using drag-and-drop, or merge first and then use the Split PDF or Rotate PDF tools afterward to fine-tune page order and orientation." },
+    { "q": "Will merging reduce the quality of my PDFs?", "a": "No. Merge PDF copies the original page content as-is; it doesn't recompress images or alter text. If you also want a smaller file, run the result through Compress PDF afterward." },
+    { "q": "Does merging add a watermark or page limit?", "a": "No watermark is added, and there's no page-count restriction tied to a paid plan, because FASTPDF doesn't have paid plans for this tool — it's free to use directly in your browser." },
+    { "q": "Can I merge password-protected PDFs?", "a": "You'll need to unlock a password-protected PDF first (using Unlock PDF, with the password you already know) before it can be merged, since the browser needs to read the page content to combine it." }
+  ],
+  "article": "## What Merge PDF Actually Does\n\nWhen you combine PDFs with FASTPDF, nothing is uploaded anywhere. The tool loads each PDF file you select directly into browser memory using **pdf-lib**, an open-source JavaScript library for reading and writing PDF structure. It then copies the page objects from each source document, in the order you specify, into a brand-new PDF document object, and finally serializes that document back into a downloadable file. All of this happens on the CPU of the device you're using — your laptop, phone, or tablet — inside the browser tab, with no network request carrying your file content at any point.\n\nThis matters for two practical reasons. First, speed: there's no upload progress bar to watch, because there's no upload. A 40MB PDF merges just as fast as a 2MB one would upload. Second, and more importantly, privacy: if you're merging tax documents, medical records, signed contracts, or anything else sensitive, it never leaves the device it started on.\n\n## A Real Walkthrough: Assembling a Loan Application\n\nSay you're applying for a mortgage and the lender wants one PDF containing your pay stubs, a scanned ID, and a signed disclosure form — three separate files sitting in your Downloads folder. Open Merge PDF, drag all three in. They'll appear in the order you added them, with thumbnail previews. Drag the ID scan to the front if the lender wants identification first, then the pay stubs, then the signed form. Click Merge, and you get one PDF ready to attach to an email or upload to the lender's portal — which is a server-side upload you're choosing to make, not one FASTPDF makes for you.\n\n## Tips for Clean Results\n\n- **Check orientation before merging.** If one of your source PDFs has sideways pages (common with scanned documents), run it through Rotate PDF first — Merge PDF preserves whatever orientation each page already has.\n- **Flatten your page order mentally first.** For anything more than 3-4 files, it helps to write down the intended final order before you start dragging thumbnails around, especially on a small phone screen.\n- **Merge in stages for huge documents.** If you're combining a very large number of files (say, 50+), consider merging them in a few batches of 10-15 and then doing a final merge of the batches — this keeps browser memory usage more manageable on older devices.\n\n## Common Mistakes\n\nThe most common issue people run into isn't really a bug — it's forgetting that the *file order in the list* is what determines page order in the output, not the alphabetical or date order the files happened to be in on their computer. Always glance at the thumbnail previews before clicking Merge. The second common mistake is trying to merge a PDF that's still open and being edited by desktop PDF software; close other programs' lock on the file first, or re-save a fresh copy, since a partially-written file can sometimes fail to load correctly in the browser. Finally, remember that Merge PDF combines whole PDF pages — if you only want a few pages out of a longer document, use Split PDF to extract that range first, then merge.",
+  "limits": [
+    "Merging is limited by your device's available browser memory rather than a server limit — extremely large combined page counts (thousands of pages) may be slow on low-memory devices.",
+    "Password-protected source PDFs must be unlocked before they can be merged."
+  ],
+  "keywords": ["merge pdf", "combine pdf files", "join pdf online", "merge pdf free", "merge multiple pdfs", "pdf combiner", "merge pdf no upload", "merge pdf in browser"],
+  "related": ["split-pdf", "rotate-pdf", "page-numbers-pdf", "pdf-reader"]
+}

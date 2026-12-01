@@ -1,0 +1,202 @@
+[
+  {
+    "slug": "merge-pdf",
+    "id": "merge",
+    "name": "Merge PDF",
+    "cat": "organize",
+    "icon": "🔗",
+    "tint": { "from": "#fff0f3", "to": "#ffe4ec" },
+    "short": "Combine multiple PDF files into one document in your browser, in any order you choose.",
+    "notes": "Runs entirely in your browser using pdf-lib — pages are combined locally and never uploaded to a server."
+  },
+  {
+    "slug": "split-pdf",
+    "id": "split",
+    "name": "Split PDF",
+    "cat": "organize",
+    "icon": "✂️",
+    "tint": { "from": "#fff0f3", "to": "#ffe4ec" },
+    "short": "Extract pages or split a PDF into separate files by page range, all in your browser.",
+    "notes": "Runs entirely in your browser using pdf-lib. Splitting very large PDFs (1,000+ pages) can take a few extra seconds on slower devices."
+  },
+  {
+    "slug": "rotate-pdf",
+    "id": "rotate",
+    "name": "Rotate PDF",
+    "cat": "organize",
+    "icon": "🔄",
+    "tint": { "from": "#fff0f3", "to": "#ffe4ec" },
+    "short": "Rotate one page or every page in a PDF by 90, 180, or 270 degrees, right in your browser.",
+    "notes": "Runs entirely in your browser using pdf-lib. Rotation is stored as page metadata, so file size barely changes."
+  },
+  {
+    "slug": "page-numbers-pdf",
+    "id": "page-numbers",
+    "name": "Add Page Numbers",
+    "cat": "organize",
+    "icon": "🔢",
+    "tint": { "from": "#fff0f3", "to": "#ffe4ec" },
+    "short": "Add page numbers to every page of a PDF with a custom position, style, and starting number.",
+    "notes": "Runs entirely in your browser using pdf-lib. Numbers are added as a new text layer, so even scanned or image-only pages display them correctly."
+  },
+  {
+    "slug": "pdf-reader",
+    "id": "reader",
+    "name": "PDF Reader",
+    "cat": "organize",
+    "icon": "📖",
+    "tint": { "from": "#fff0f3", "to": "#ffe4ec" },
+    "short": "View, zoom, search, and print any PDF directly in your browser, with no software to install.",
+    "notes": "A pdf.js-based viewer with zoom, search, and print. It opens password-protected PDFs by prompting you for the password locally, and text stays selectable — nothing is uploaded."
+  },
+  {
+    "slug": "compress-pdf",
+    "id": "compress",
+    "name": "Compress PDF",
+    "cat": "optimize",
+    "icon": "🗜️",
+    "tint": { "from": "#eff6ff", "to": "#dbeafe" },
+    "short": "Shrink a PDF's file size by recompressing images and removing redundant data, entirely in your browser.",
+    "notes": "Recompresses images and strips redundant data in-browser. Actual savings depend on the file — image-heavy PDFs shrink the most, while already-optimized or text-only PDFs may barely shrink."
+  },
+  {
+    "slug": "ocr-pdf",
+    "id": "ocr",
+    "name": "OCR PDF",
+    "cat": "optimize",
+    "icon": "🔍",
+    "tint": { "from": "#eff6ff", "to": "#dbeafe" },
+    "short": "Make scanned PDFs searchable and selectable by adding an invisible text layer with on-device OCR.",
+    "notes": "Uses the open-source Tesseract.js engine, downloaded from a CDN the first time you use it (so it needs an internet connection once). Adds an invisible, searchable text layer to scanned pages; accuracy depends on scan quality."
+  },
+  {
+    "slug": "edit-pdf",
+    "id": "edit",
+    "name": "Edit PDF",
+    "cat": "optimize",
+    "icon": "✏️",
+    "tint": { "from": "#eff6ff", "to": "#dbeafe" },
+    "short": "Add new text, highlights, shapes, or images to any PDF page without installing software.",
+    "notes": "Adds new text, highlights, shapes, or images on top of the page in-browser; it does not rewrite the PDF's existing underlying text."
+  },
+  {
+    "slug": "pdf-to-word",
+    "id": "pdf-to-word",
+    "name": "PDF to Word",
+    "cat": "convert",
+    "icon": "📝",
+    "tint": { "from": "#f0fdf4", "to": "#dcfce7" },
+    "short": "Convert a PDF into an editable Word (.docx) document, rebuilding paragraphs and formatting in your browser.",
+    "notes": "Rebuilds paragraphs, headings, and tables from the PDF's text layout. Complex multi-column layouts or scanned (image-only) PDFs will not convert well — run OCR PDF on them first."
+  },
+  {
+    "slug": "pdf-to-jpg",
+    "id": "pdf-to-jpg",
+    "name": "PDF to JPG",
+    "cat": "convert",
+    "icon": "🖼️",
+    "tint": { "from": "#f0fdf4", "to": "#dcfce7" },
+    "short": "Turn every PDF page into a high-resolution JPG or PNG image, processed entirely in your browser.",
+    "notes": "Renders each page to a high-resolution JPG or PNG using pdf.js, all in-browser."
+  },
+  {
+    "slug": "pdf-to-excel",
+    "id": "pdf-to-excel",
+    "name": "PDF to Excel",
+    "cat": "convert",
+    "icon": "📊",
+    "tint": { "from": "#f0fdf4", "to": "#dcfce7" },
+    "short": "Extract tables from a PDF into an editable Excel (.xlsx) spreadsheet, processed locally in your browser.",
+    "notes": "Detects table-like columns from text positions. Works best on clean, tabular PDFs — not guaranteed on complex layouts with merged cells."
+  },
+  {
+    "slug": "pdf-to-ppt",
+    "id": "pdf-to-ppt",
+    "name": "PDF to PowerPoint",
+    "cat": "convert",
+    "icon": "📽️",
+    "tint": { "from": "#f0fdf4", "to": "#dcfce7" },
+    "short": "Convert PDF pages into PowerPoint slides as full-page images, ready to present or annotate.",
+    "notes": "Places each PDF page as a full-slide image into a .pptx file (not editable text per slide). Use PDF to Word instead if you need editable text."
+  },
+  {
+    "slug": "word-to-pdf",
+    "id": "word-to-pdf",
+    "name": "Word to PDF",
+    "cat": "convert",
+    "icon": "📄",
+    "tint": { "from": "#f0fdf4", "to": "#dcfce7" },
+    "short": "Convert a Word (.docx) document into a shareable, print-ready PDF, rendered locally in your browser.",
+    "notes": "Renders .docx (paragraphs, headings, bold/italic, lists, tables, basic images) to PDF in-browser. Not guaranteed to be pixel-identical to Word's own rendering for complex documents."
+  },
+  {
+    "slug": "jpg-to-pdf",
+    "id": "jpg-to-pdf",
+    "name": "JPG to PDF",
+    "cat": "convert",
+    "icon": "🌄",
+    "tint": { "from": "#f0fdf4", "to": "#dcfce7" },
+    "short": "Combine JPG, PNG, or WebP images into a single PDF file, entirely from within your browser.",
+    "notes": "Combines JPG, PNG, or WebP images into one PDF, one image per page by default."
+  },
+  {
+    "slug": "excel-to-pdf",
+    "id": "excel-to-pdf",
+    "name": "Excel to PDF",
+    "cat": "convert",
+    "icon": "📈",
+    "tint": { "from": "#f0fdf4", "to": "#dcfce7" },
+    "short": "Convert an Excel (.xlsx) spreadsheet into a paginated, printable PDF, processed locally in your browser.",
+    "notes": "Renders .xlsx sheets to PDF with gridlines and pagination. Very wide sheets are scaled and paginated to fit."
+  },
+  {
+    "slug": "protect-pdf",
+    "id": "protect",
+    "name": "Protect PDF",
+    "cat": "secure",
+    "icon": "🔒",
+    "tint": { "from": "#fffbeb", "to": "#fef3c7" },
+    "short": "Lock a PDF with a real password so only people who know it can open it.",
+    "notes": "Encrypts with real RC4 128-bit password protection (the classic PDF security standard), done entirely in your browser."
+  },
+  {
+    "slug": "sign-pdf",
+    "id": "sign",
+    "name": "Sign PDF",
+    "cat": "secure",
+    "icon": "✍️",
+    "tint": { "from": "#fffbeb", "to": "#fef3c7" },
+    "short": "Add a drawn, typed, or uploaded signature image to a PDF document, right in your browser.",
+    "notes": "Creates a signature image (drawn, typed, or uploaded) that you place on the page. This is an electronic signature image, not a certificate-based digital signature, and it will not pass cryptographic signature verification."
+  },
+  {
+    "slug": "unlock-pdf",
+    "id": "unlock",
+    "name": "Unlock PDF",
+    "cat": "secure",
+    "icon": "🔓",
+    "tint": { "from": "#fffbeb", "to": "#fef3c7" },
+    "short": "Remove password protection from a PDF you already know the password for, in your browser.",
+    "notes": "Removes password protection from a PDF when you already know the password — enter it to unlock. It cannot crack or guess a password you don't know."
+  },
+  {
+    "slug": "redact-pdf",
+    "id": "redact",
+    "name": "Redact PDF",
+    "cat": "secure",
+    "icon": "⬛",
+    "tint": { "from": "#fffbeb", "to": "#fef3c7" },
+    "short": "Permanently black out sensitive text or images in a PDF so they can't be recovered.",
+    "notes": "Permanently removes sensitive content — redacted pages are flattened to images in-browser, so covered text or data cannot be recovered or copy-pasted back out."
+  },
+  {
+    "slug": "watermark-pdf",
+    "id": "watermark",
+    "name": "Watermark PDF",
+    "cat": "organize",
+    "icon": "💧",
+    "tint": { "from": "#fff0f3", "to": "#ffe4ec" },
+    "short": "Stamp a repeated text or image watermark across every page of a PDF, right in your browser.",
+    "notes": "Adds a repeated text or image watermark across every page in-browser."
+  }
+]

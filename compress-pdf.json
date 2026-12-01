@@ -1,0 +1,42 @@
+{
+  "titleCore": "Compress PDF — Reduce File Size Free",
+  "metaDescription": "Shrink large PDFs for email or upload limits, right in your browser. Recompresses images and strips redundant data locally — your file never leaves your device.",
+  "h1": "Compress a PDF File",
+  "intro": "Compress PDF reduces file size by recompressing embedded images and stripping out redundant data inside the PDF structure. It runs entirely in your browser, so a large scanned report or image-heavy presentation never has to be uploaded to a third-party server just to shrink it down for email or an upload limit.",
+  "steps": [
+    { "title": "Upload your PDF", "text": "Drop in the file you want to shrink. FASTPDF shows the current file size right away." },
+    { "title": "Choose a compression level", "text": "Pick from a lighter compression (better quality, smaller savings) or a stronger setting (more aggressive image recompression, bigger savings) depending on how much quality trade-off you're comfortable with." },
+    { "title": "Run compression", "text": "Click Compress. The tool processes embedded images and document structure locally and shows you the new file size alongside the original." },
+    { "title": "Compare and download", "text": "Check the before/after size, preview the result if needed, and download the compressed file." }
+  ],
+  "features": [
+    { "icon": "🔒", "title": "No upload required", "text": "Compression happens locally in your browser, so a sensitive scanned document never has to pass through a third-party server to get smaller." },
+    { "icon": "📉", "title": "Real size reduction", "text": "Re-encodes embedded images and removes redundant internal data rather than just renaming the file or doing nothing meaningful." },
+    { "icon": "🎚️", "title": "Adjustable strength", "text": "Choose between lighter and stronger compression depending on whether quality or file size matters more for your use case." },
+    { "icon": "⚡", "title": "No queue, no waiting", "text": "Since there's no server processing queue, compression starts the moment you click, even for larger files." },
+    { "icon": "💻", "title": "Works everywhere", "text": "Runs in any modern browser on desktop or mobile with no software to install." }
+  ],
+  "useCases": [
+    "Shrinking a scanned document below an email attachment size limit",
+    "Reducing a design portfolio PDF full of high-resolution images before sending to a client",
+    "Getting a large report under a job application portal's upload size cap",
+    "Compressing a presentation exported as PDF before posting it on a website",
+    "Making an archive of scanned paperwork take up less storage space"
+  ],
+  "faqs": [
+    { "q": "Does compressing my PDF require uploading it to a server?", "a": "No. Compress PDF works entirely in your browser — image recompression and structure cleanup happen locally using JavaScript. Your file is never transmitted anywhere during the process." },
+    { "q": "Why did my PDF barely shrink at all?", "a": "Compression mostly reduces the size of embedded raster images (photos, scans). If your PDF is mostly text with vector graphics and few or no images, there's often very little to compress, so the size reduction will be small — this is expected, not a malfunction." },
+    { "q": "Will compressing reduce image quality?", "a": "At stronger compression settings, yes — images are recompressed at a lower quality level to save space, similar to saving a JPEG at a lower quality setting. Lighter settings aim to preserve more visual quality at the cost of a smaller size reduction. Try a lighter setting first if quality matters more than size." },
+    { "q": "Which files benefit the most from compression?", "a": "Image-heavy PDFs — scanned documents, photo-filled presentations, or design files with large embedded images — typically see the biggest reductions, sometimes dramatic ones. Already-optimized PDFs or those that are mostly plain text see much smaller gains because there's less redundant image data to recompress." },
+    { "q": "Is there a file size limit for compression?", "a": "There's no fixed cap, but very large files depend on your device's memory and processing power since everything runs locally rather than on a dedicated server. Extremely large files (several hundred megabytes) may take noticeably longer or struggle on older devices." },
+    { "q": "Can I compress a password-protected PDF?", "a": "You'll need to remove the password first with Unlock PDF, since the tool needs to read the file's internal content (images and structure) to recompress it." }
+  ],
+  "article": "## What Compression Actually Does\n\nA PDF's file size is usually dominated by one thing: embedded images. Scanned pages are essentially photographs of paper, often saved at a higher resolution or lower compression efficiency than necessary for on-screen or email use. Compress PDF works by finding these embedded images inside the PDF structure, decoding them, and re-encoding them at a more efficient compression level — similar in concept to re-saving a photo as a more efficiently compressed JPEG. Alongside that, it looks for redundant internal data the PDF format can accumulate over repeated edits (orphaned objects, duplicate font subsets, uncompressed streams) and removes or recompresses what it safely can. All of this happens locally using JavaScript in your browser tab, so there's no upload wait and no server-side processing queue.\n\nIt's important to understand what compression *can't* do: it can't shrink text itself, since text in a PDF is typically stored as compact character codes rather than image data, and it can't meaningfully shrink vector graphics (lines, shapes, charts drawn with PDF drawing commands) the way it can with raster images. If your PDF is mostly body text with a logo and a chart or two, don't expect dramatic size reductions — there's simply not much redundant image data to compress in the first place.\n\n## A Real Walkthrough: Getting a Scan Under an Email Limit\n\nSay you scanned a 25-page signed contract at a high resolution, producing an 18MB PDF — too large for your email provider's 10MB per message limit, let alone an attachment-size-conscious recipient. Open Compress PDF, upload the file, and start with the standard compression level. The tool recompresses each scanned page image and shows you the new size — commonly 60-80% smaller for a scan like this, since scanned pages are almost entirely image data with a lot of headroom for more efficient compression. If you're still over the limit, try the stronger setting; if the text becomes harder to read at that level, back off slightly and consider splitting the document into two emails instead using Split PDF.\n\n## Tips for Best Results\n\n- **Start with a lighter setting and check quality before going stronger.** It's easier to re-run compression at a higher strength than to recover quality after going too aggressive.\n- **Compress scanned documents, not already-optimized exports.** A PDF already exported at web-friendly settings from design software may show little improvement — that's expected, not a sign the tool isn't working.\n- **If a file is still too big after compression, consider splitting it.** Sometimes the real fix for an email size limit isn't more compression — it's sending the document in two parts with Split PDF.\n\n## Common Mistakes\n\nThe most common frustration is expecting a large reduction on a PDF that's already small or mostly text — there's simply less to compress in those files, and that's a property of the file, not a limitation of the tool. The second common mistake is compressing scanned legal, medical, or ID documents at the most aggressive setting without checking readability afterward — fine print and signatures can become blurry at high compression, so always preview the result on documents where legibility matters before sending it on.",
+  "limits": [
+    "Compression mainly reduces embedded image size; PDFs that are mostly text or vector graphics will see little size reduction.",
+    "Stronger compression settings can visibly reduce image quality, which matters for documents with fine print or signatures.",
+    "Password-protected PDFs must be unlocked before they can be compressed."
+  ],
+  "keywords": ["compress pdf", "reduce pdf size", "shrink pdf file", "compress pdf online free", "pdf size reducer", "compress pdf for email", "make pdf smaller"],
+  "related": ["ocr-pdf", "edit-pdf", "pdf-to-jpg", "merge-pdf"]
+}

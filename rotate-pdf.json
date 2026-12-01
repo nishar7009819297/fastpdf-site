@@ -1,0 +1,41 @@
+{
+  "titleCore": "Rotate PDF Pages Online Free",
+  "metaDescription": "Fix sideways or upside-down PDF pages in seconds. Rotate one page or the whole document 90, 180, or 270 degrees, directly in your browser — no upload.",
+  "h1": "Rotate PDF Pages",
+  "intro": "Scanned a document sideways, or got sent a PDF with a few pages rotated the wrong way? Rotate PDF fixes page orientation in a couple of clicks. It works entirely in your browser using pdf-lib, so your document is never uploaded anywhere just to flip a page.",
+  "steps": [
+    { "title": "Upload your PDF", "text": "Drop in the file with pages that need rotating. FASTPDF displays a thumbnail of every page so you can see current orientation at a glance." },
+    { "title": "Select the pages to rotate", "text": "Click individual pages that are sideways or upside down, or choose \"select all\" if the entire document needs the same rotation." },
+    { "title": "Pick a rotation direction", "text": "Rotate selected pages 90° clockwise, 90° counter-clockwise, or 180°. The thumbnail updates immediately so you can confirm it looks right." },
+    { "title": "Download the fixed PDF", "text": "Click Apply and download your corrected file. Rotation is saved directly into the page's orientation metadata." }
+  ],
+  "features": [
+    { "icon": "🔒", "title": "No upload needed", "text": "Rotation happens locally using pdf-lib — your file's content is read and rewritten entirely inside your browser tab." },
+    { "icon": "🎯", "title": "Per-page control", "text": "Rotate just the two or three pages that are sideways without touching the orientation of the rest of the document." },
+    { "icon": "🪶", "title": "Tiny, lossless change", "text": "Rotation is stored as page metadata rather than by re-rendering the page, so there's no quality loss and file size barely changes." },
+    { "icon": "⚡", "title": "Instant preview", "text": "See the corrected orientation in the thumbnail before you download, so there's no guessing." },
+    { "icon": "💻", "title": "Any device, any browser", "text": "Works on desktop and mobile browsers alike, with nothing to install." }
+  ],
+  "useCases": [
+    "Fixing pages scanned in landscape when the rest of the document is portrait",
+    "Correcting a PDF exported upside-down from an old scanner or fax machine",
+    "Straightening out a single rotated page before printing a report",
+    "Preparing a scanned contract for e-signature so every page reads right-side up",
+    "Fixing orientation before running OCR, since OCR accuracy drops sharply on sideways text"
+  ],
+  "faqs": [
+    { "q": "Is my PDF uploaded to a server to rotate it?", "a": "No. Rotate PDF works entirely client-side using pdf-lib in your browser. The file is read, its page orientation is changed, and a new file is generated for download — all without a network transfer of your document." },
+    { "q": "Does rotating reduce image or text quality?", "a": "No. Rotation changes a page's orientation flag in the PDF structure rather than re-rendering the page as a new image, so there's no quality loss at all, and the file size stays essentially the same." },
+    { "q": "Can I rotate just some pages and leave others untouched?", "a": "Yes. Select only the specific pages that need rotating — the rest of the document keeps its original orientation." },
+    { "q": "Why does my rotated PDF still look sideways in some apps?", "a": "This is rare, but a handful of older PDF viewers don't always respect the page rotation flag the same way modern viewers and browsers do. If that happens, try opening the file in FASTPDF's own PDF Reader or a current version of Adobe Reader, Preview, or your browser to confirm the orientation is actually correct." },
+    { "q": "Can I rotate a scanned PDF before running OCR on it?", "a": "Yes, and it's a good idea to. OCR engines like the one used in OCR PDF read text left-to-right along the page's current orientation, so straightening sideways or upside-down pages first will noticeably improve OCR accuracy." },
+    { "q": "Is there a limit on how many pages I can rotate at once?", "a": "No artificial limit — you can select and rotate every page in a document at once. Very long documents (hundreds of pages) just take a little longer to process locally depending on your device." }
+  ],
+  "article": "## What \"Rotation\" Actually Means in a PDF\n\nIt's a common misconception that rotating a PDF page means redrawing its contents at a new angle, like rotating a photo. It doesn't. Every page object in a PDF file carries a `/Rotate` attribute — a simple number (0, 90, 180, or 270) that tells any PDF viewer \"display this page's content rotated by this many degrees clockwise before showing it.\" Rotate PDF, using pdf-lib in your browser, simply reads the current value of that attribute for each page you select and updates it. The underlying text, images, and layout data on the page are never touched or re-rendered. That's why rotation is instant, lossless, and barely changes file size — you're flipping a flag, not regenerating an image.\n\nThis also explains an occasional point of confusion: because rotation is just a display instruction, a handful of very old or non-standard PDF tools can sometimes ignore it and show the page in its original orientation. Nearly all modern viewers, including every current browser and FASTPDF's own PDF Reader, respect it correctly.\n\n## A Real Walkthrough: Fixing a Mixed-Orientation Scan\n\nSuppose you scanned a 12-page lease agreement on a flatbed scanner, but pages 6 and 7 — the attached floor plan — were fed in sideways because the original document was printed in landscape. Open Rotate PDF and upload the scan. The thumbnail grid immediately shows you pages 6 and 7 displayed sideways relative to the rest. Click both thumbnails to select them, choose \"Rotate 90° clockwise\" (or counter-clockwise, depending on which way they're leaning), and watch the thumbnails snap to the correct orientation. Download the corrected file — now all 12 pages read right-side up when you scroll through them.\n\n## Tips for Getting Rotation Right the First Time\n\n- **Zoom into the thumbnail before rotating.** Text direction is the fastest way to tell if a page actually needs 90° clockwise or counter-clockwise rotation — guessing wrong just means an extra click to fix it, but checking first saves the round trip.\n- **Rotate before you OCR, not after.** If a scanned page is sideways, OCR software will struggle to recognize the text correctly. Always straighten pages first, then run OCR PDF.\n- **Batch-select by orientation, not by page number.** If pages 3, 8, and 15 all happen to be upside down for the same reason (say, your scanner's auto-feeder flipped certain sheets), select all three at once and apply the same 180° rotation in a single pass.\n\n## Common Mistakes\n\nThe most common misstep is rotating in the wrong direction — 90° clockwise versus counter-clockwise looks obvious once you see the preview, but it's easy to click the wrong button out of habit. Always glance at the updated thumbnail before downloading rather than assuming it worked. The second common issue is trying to \"straighten\" a page that's slightly crooked from a poor scan (say, tilted by 3 degrees) — Rotate PDF only supports clean 90-degree increments; a slightly crooked scan is a scanning issue, not something page rotation can fix, and you'd need to rescan or use dedicated image-editing software for fine-angle correction.",
+  "limits": [
+    "Rotation only supports 90-degree increments (90°, 180°, 270°) — it can't correct a slightly crooked or skewed scan.",
+    "Very long documents with hundreds of pages selected at once may take a few extra seconds depending on your device."
+  ],
+  "keywords": ["rotate pdf", "rotate pdf pages", "fix sideways pdf", "rotate pdf online free", "flip pdf page", "rotate pdf 90 degrees", "rotate scanned pdf"],
+  "related": ["split-pdf", "merge-pdf", "ocr-pdf", "pdf-reader"]
+}

@@ -1,0 +1,42 @@
+{
+  "titleCore": "Split PDF Pages & Extract Ranges",
+  "metaDescription": "Split a PDF into separate files or pull out a specific page range, instantly in your browser. No upload, no install, no file size games — just a direct split.",
+  "h1": "Split a PDF or Extract Page Ranges",
+  "intro": "Split PDF breaks one document into smaller pieces — pull out a single page, extract a range like pages 5-12, or split every page into its own file. It all runs locally in your browser, so a confidential contract or report never has to leave your computer just to be divided up.",
+  "steps": [
+    { "title": "Upload your PDF", "text": "Drop the PDF you want to split into the tool. FASTPDF reads its page count and shows a thumbnail grid of every page." },
+    { "title": "Choose a split method", "text": "Pick whether to extract a specific page range, split at every page (one PDF per page), or split at custom break points you define." },
+    { "title": "Select the pages you want", "text": "Click thumbnails to select pages, or type a range like \"1-3, 7, 10-12\" if you need specific, non-sequential pages." },
+    { "title": "Download your file(s)", "text": "Click Split. For a single range you'll get one PDF; for multiple output files you'll get a ZIP containing each piece, generated locally with JSZip." }
+  ],
+  "features": [
+    { "icon": "🔒", "title": "No upload required", "text": "Your PDF is parsed and split using pdf-lib directly in your browser tab — the file content never touches a server." },
+    { "icon": "🎯", "title": "Precise page selection", "text": "Pick exact pages visually with thumbnails, or type ranges for fast selection on long documents." },
+    { "icon": "📦", "title": "Batch output as ZIP", "text": "Splitting into many files packages them into a single ZIP download so you're not saving dozens of files one at a time." },
+    { "icon": "⚡", "title": "Instant on any length", "text": "Because nothing uploads, splitting a 300-page report is just as fast to start as splitting a 3-page one." },
+    { "icon": "💻", "title": "Cross-platform", "text": "Works in any modern desktop or mobile browser, with no software to download." }
+  ],
+  "useCases": [
+    "Pulling your own chapter out of a multi-author PDF report",
+    "Separating a scanned batch of invoices into individual files",
+    "Extracting just the signature page from a long legal contract",
+    "Breaking a large textbook PDF into per-chapter files for easier reading",
+    "Removing a single blank or duplicate page from a scanned document",
+    "Dividing a combined exam answer sheet back into individual student submissions"
+  ],
+  "faqs": [
+    { "q": "Does Split PDF upload my document anywhere?", "a": "No. The PDF is loaded and split locally in your browser using pdf-lib. Nothing is sent over the network — the whole operation happens on your own device." },
+    { "q": "What's the difference between splitting and extracting a range?", "a": "Extracting a range produces one new PDF containing just the pages you chose (for example, pages 5 through 12). Splitting into multiple files breaks the document into several separate PDFs, such as one file per page, delivered together as a ZIP." },
+    { "q": "Can I select non-consecutive pages, like 1, 4, and 9?", "a": "Yes. You can type a range expression such as \"1, 4, 9-12\" and the tool will extract exactly those pages, in that order, into one output file." },
+    { "q": "Will splitting change the quality or formatting of my pages?", "a": "No. Each extracted page keeps its original content, fonts, and image quality — splitting copies the underlying page objects rather than re-rendering them." },
+    { "q": "What happens to page numbers or headers already printed on the page?", "a": "They stay exactly as they were, since splitting doesn't add or remove any content — it just separates existing pages. If you want fresh numbering on the split-out file, run it through Add Page Numbers afterward." },
+    { "q": "Can I split a password-protected PDF?", "a": "You'll need to remove the password first using Unlock PDF (with a password you already know), since the browser has to be able to read the page content before it can split it." }
+  ],
+  "article": "## How Splitting Works Under the Hood\n\nA PDF file isn't really one solid block of content — it's a structured document made of a cross-reference table and individual page objects, each pointing to its own content stream, fonts, and images. Split PDF takes advantage of that structure: using pdf-lib in your browser, it opens the original file, copies only the page objects you selected into one or more brand-new PDF documents, and re-serializes each one as its own downloadable file. Because it's copying structured objects rather than re-rendering pixels, the output pages look identical to the originals — same fonts, same image resolution, same text selectability.\n\nWhen you ask for multiple output files (say, splitting a 10-page PDF into 10 separate one-page files), the browser builds all ten PDFs in memory and then packages them together into a single ZIP archive using JSZip, so you get one download instead of ten separate save dialogs.\n\n## A Real Walkthrough: Extracting an Invoice From a Batch Scan\n\nImagine your accountant emailed back a 40-page PDF that's really twelve different vendor invoices scanned back-to-back during a single scanning session. You need just invoice #7, which happens to be on pages 18-19. Open Split PDF, upload the 40-page file, and switch to thumbnail view. Scroll to pages 18 and 19, click to select both, and either extract that range directly or use the type-in range field with \"18-19\". Download the result — a clean two-page PDF you can forward or file without sending your accountant's entire batch scan.\n\n## Tips for Clean Splits\n\n- **Use thumbnails for anything under ~50 pages.** Visually confirming you're grabbing the right pages is faster and less error-prone than guessing page numbers from a document outline.\n- **Use range syntax for long documents.** For a 200-page report, typing \"45-60\" is much quicker than scrolling through thumbnails to find and click each page.\n- **Split into individual pages when you need to reorder later.** If your end goal is actually a different page order rather than separate files, it's often easier to split into single pages, then use Merge PDF to reassemble them in the order you want.\n\n## Common Mistakes\n\nThe most frequent mix-up is off-by-one errors in page ranges — remember that \"page 5\" means the fifth page as displayed in the viewer, which may not match a printed page number if the document has an unnumbered cover page or front matter. Always check the thumbnail preview, not just the stated page count. Another common issue: people try to split a file that's actually a single scanned image saved as a PDF with no real page breaks where they expect them — if your \"pages\" look identical or blank after splitting, double check in the PDF Reader that the source file actually has the page count and content you think it does before splitting again.",
+  "limits": [
+    "Splitting a document into many individual files relies on your browser's memory to build the ZIP, so extremely long documents (1,000+ pages) split into one-file-per-page may be slow on low-memory devices.",
+    "Password-protected PDFs must be unlocked before they can be split."
+  ],
+  "keywords": ["split pdf", "extract pdf pages", "split pdf online", "separate pdf pages", "pdf page extractor", "split pdf into multiple files", "extract pages from pdf free"],
+  "related": ["merge-pdf", "rotate-pdf", "page-numbers-pdf", "pdf-reader"]
+}

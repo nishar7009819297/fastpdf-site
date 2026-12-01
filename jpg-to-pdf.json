@@ -1,0 +1,42 @@
+{
+  "titleCore": "Convert JPG to PDF Online Free",
+  "metaDescription": "Combine JPG, PNG, or WebP images into one PDF, right in your browser. Reorder pages, no upload, no watermark — download instantly.",
+  "h1": "Convert JPG to PDF",
+  "intro": "JPG to PDF combines your image files into a single, easy-to-share PDF document, with one image per page by default. Whether you're turning scanned receipt photos or a handful of screenshots into one file, it all happens locally in your browser — your images are never uploaded anywhere.",
+  "steps": [
+    { "title": "Add your images", "text": "Drag and drop JPG, PNG, or WebP images into the tool, or click to browse and select several at once." },
+    { "title": "Arrange the page order", "text": "Drag thumbnails into the order you want them to appear as pages in the final PDF." },
+    { "title": "Choose page settings", "text": "Pick a page size (like A4 or Letter) and whether images should fit the page or fill it, depending on how you want the layout to look." },
+    { "title": "Convert and download", "text": "Click Convert to build the PDF locally, then download the finished file." }
+  ],
+  "features": [
+    { "icon": "🔒", "title": "No upload required", "text": "Images are combined into a PDF directly in your browser using pdf-lib — nothing is sent to a server." },
+    { "icon": "🖱️", "title": "Drag-to-reorder", "text": "Arrange your images into the exact page order you want before converting, right from the thumbnail view." },
+    { "icon": "🖼️", "title": "Supports JPG, PNG, and WebP", "text": "Combine images from different formats into one consistent PDF without needing to convert formats separately first." },
+    { "icon": "📐", "title": "Page size and fit options", "text": "Choose standard page sizes and how images should be scaled to fit, so printed or shared pages look clean." },
+    { "icon": "⚡", "title": "Instant, unlimited conversions", "text": "No daily limit or watermark — combine as many images as you need, as often as you need to." }
+  ],
+  "useCases": [
+    "Turning photos of receipts into one PDF for an expense report",
+    "Combining scanned ID or document photos into a single file for an application",
+    "Creating a simple PDF portfolio from a set of photographed artwork or sketches",
+    "Converting a batch of screenshots into a PDF to share or print as a sequence",
+    "Assembling photographed pages of a handwritten document into one shareable PDF"
+  ],
+  "faqs": [
+    { "q": "Does JPG to PDF upload my images anywhere?", "a": "No. Your images are read and assembled into a PDF entirely within your browser using pdf-lib. They're never transmitted to a server during the conversion." },
+    { "q": "Can I combine different image formats, like JPG and PNG, in the same PDF?", "a": "Yes. You can mix JPG, PNG, and WebP images in a single conversion, and each will be placed on its own page in the order you arrange them." },
+    { "q": "Will converting reduce my image quality?", "a": "The images are placed into the PDF largely as-is, at the resolution they already have. Choosing a \"fit to page\" option may scale an image down visually to fit standard page dimensions, but this doesn't re-compress or degrade the underlying image data." },
+    { "q": "Can I put more than one image on a single page?", "a": "The default behavior places one image per page, which covers the vast majority of use cases like scanned documents and photo collections. If you need a custom multi-image layout per page, that level of control isn't the current focus of this tool." },
+    { "q": "What page size should I choose?", "a": "Letter or A4 are the standard choices for anything you plan to print, matching your region's common paper size. If the PDF is purely for on-screen viewing or sharing, either works fine — the main visual difference is slight proportion differences between the two standard sizes." },
+    { "q": "Is there a limit on how many images I can combine?", "a": "No fixed limit, but combining a very large number of high-resolution images depends on your device's available browser memory, since everything is processed locally." }
+  ],
+  "article": "## How Images Become PDF Pages\n\nJPG to PDF uses **pdf-lib** to build a brand-new PDF document directly in your browser, one page per image you've added (by default). For each image, the tool reads its pixel dimensions, embeds the image data into a new PDF page object, and positions it according to your chosen page size and fit setting — either scaled to fit entirely within the page margins, or scaled to fill the page edge-to-edge. Because this embeds the original image data rather than re-rendering or re-compressing it, there's no quality loss introduced by the conversion step itself beyond whatever scaling is needed to fit the chosen page dimensions.\n\nThis is a genuinely useful operation precisely because images and PDFs serve different purposes: a folder of 15 separate JPG photos is awkward to email, print in order, or review sequentially, while one PDF containing all 15 as ordered pages behaves like a normal document — scrollable, printable as a set, and easy to send as a single attachment.\n\n## A Real Walkthrough: Submitting Photographed Documents for an Application\n\nSuppose an online application asks you to upload your ID, a proof-of-address photo, and a signed form — and you've taken a phone photo of each, giving you three separate JPG files. Many application portals expect a single PDF rather than three separate image uploads. Open JPG to PDF, add all three photos, and drag them into the order the application form requests (often ID first, then proof of address, then the signed form). Choose Letter or A4 depending on your region, select \"fit to page\" so each photo is fully visible with a small margin, and convert. Download the single PDF and upload that one file to the application portal instead of juggling three separate image uploads.\n\n## Tips for Clean Results\n\n- **Check orientation before converting.** If a photo was taken sideways (common with phone photos of documents), consider cropping or rotating the source image first, since JPG to PDF places the image as-is rather than auto-detecting and correcting orientation.\n- **Use \"fit to page\" for documents, \"fill page\" for photos meant to bleed to the edge.** Fit works best when you want visible margins and nothing cropped off; fill works better for photos or artwork meant to cover the whole page.\n- **Keep file sizes reasonable for a large batch.** If you're combining dozens of very high-resolution photos, the resulting PDF can get large — consider whether a lower-resolution version of each photo would serve just as well before combining, or compress the result afterward with Compress PDF.\n\n## Common Mistakes\n\nThe most common issue is adding photos in the wrong order and not noticing until after downloading — always double-check the thumbnail order before converting, since reordering afterward means either starting over or using Split PDF and Merge PDF together to fix page order in the finished file. The second common mistake is combining very large, unedited phone-camera photos (often several megabytes each) without considering file size — while this doesn't cause errors, the resulting PDF can end up surprisingly large; running it through Compress PDF afterward can help if you need to keep the file size down for emailing.",
+  "limits": [
+    "Combining a very large number of high-resolution images depends on your device's available browser memory.",
+    "Does not automatically detect or correct image orientation — rotate source images beforehand if needed.",
+    "Default layout is one image per page; custom multi-image-per-page layouts are not the current focus of this tool."
+  ],
+  "keywords": ["jpg to pdf", "image to pdf converter", "convert jpg to pdf free", "png to pdf online", "combine images into pdf", "photos to pdf"],
+  "related": ["pdf-to-jpg", "word-to-pdf", "merge-pdf", "compress-pdf"]
+}

@@ -1,0 +1,44 @@
+{
+  "titleCore": "Free Online PDF Reader & Viewer",
+  "metaDescription": "View, zoom, search, and print any PDF right in your browser. Opens password-protected files locally, keeps text selectable, and never uploads your file.",
+  "h1": "PDF Reader — View PDFs Online",
+  "intro": "FASTPDF's PDF Reader opens any PDF right in your browser tab for viewing, zooming, searching, and printing — no software install, no account. It's built on pdf.js, the same rendering engine behind Firefox's built-in PDF viewer, and your file is read locally without ever being uploaded.",
+  "steps": [
+    { "title": "Open your PDF", "text": "Drag a PDF file into the reader, or click to browse and select one from your device." },
+    { "title": "Enter a password, if needed", "text": "If the PDF is encrypted, a prompt asks for the password locally in your browser — the password is used only to decrypt the file on your device, never sent anywhere." },
+    { "title": "Zoom, scroll, and search", "text": "Use the zoom controls or pinch-to-zoom on mobile, scroll or jump between pages, and use the search bar to find any word or phrase in the document." },
+    { "title": "Print or save as needed", "text": "Use the print button to send the document to your printer, or simply keep it open for reading — there's nothing to save or upload since the file already lives on your device." }
+  ],
+  "features": [
+    { "icon": "🔒", "title": "No upload, ever", "text": "Your PDF is rendered locally using pdf.js. Viewing a file never sends its contents to a server." },
+    { "icon": "🔍", "title": "Full-text search", "text": "Search for any word or phrase across the whole document and jump directly to each match." },
+    { "icon": "🔑", "title": "Opens password-protected PDFs", "text": "Enter a password locally to decrypt and view a protected PDF without needing to permanently unlock the file first." },
+    { "icon": "✂️", "title": "Text stays selectable", "text": "Unlike a screenshot or image viewer, text in text-based PDFs remains selectable and copyable while you read." },
+    { "icon": "🖨️", "title": "Print-ready", "text": "Print directly from the viewer using your browser's native print dialog, at full quality." },
+    { "icon": "💻", "title": "No install required", "text": "Works in any modern browser, on desktop or mobile, without installing a dedicated PDF app." }
+  ],
+  "useCases": [
+    "Quickly previewing a PDF attachment without downloading a separate app",
+    "Reading long reports or ebooks with adjustable zoom for comfortable reading",
+    "Searching a long contract for a specific clause or term",
+    "Opening a password-protected statement or document sent by a bank or employer",
+    "Printing a boarding pass, ticket, or form straight from the browser",
+    "Checking a PDF's contents on a phone or tablet when no PDF app is installed"
+  ],
+  "faqs": [
+    { "q": "Does the PDF Reader upload my file to view it?", "a": "No. The viewer uses pdf.js to render your PDF entirely within your browser tab. The file is read from your device's memory and never transmitted over the network, whether it's a public document or something sensitive." },
+    { "q": "Can I open a password-protected PDF in the reader?", "a": "Yes. If the PDF is encrypted, the reader will prompt you for the password. That password is used locally in your browser to decrypt the file for viewing only — it isn't sent to a server, and the file on disk remains encrypted unless you separately use Unlock PDF to save an unlocked copy." },
+    { "q": "Can I copy text out of a PDF I'm viewing?", "a": "Yes, for PDFs that contain real text (as opposed to scanned images). You can select and copy text just like in any document viewer. If the PDF is a scanned image with no text layer, you'll need to run it through OCR PDF first to make the text selectable." },
+    { "q": "Is there a file size limit for viewing?", "a": "There's no fixed limit, but very large PDFs (for example, several hundred megabytes) may render more slowly depending on your device's memory, since rendering happens locally rather than on a server built for heavy files." },
+    { "q": "Can I edit a PDF while viewing it here?", "a": "The PDF Reader is for viewing, searching, and printing only. For adding text, highlights, or images, use the separate Edit PDF tool." },
+    { "q": "Does printing from the reader go through a server?", "a": "No. Printing uses your browser's built-in print function, which sends the rendered page directly to your printer or system print dialog — your file content still never passes through a server." }
+  ],
+  "article": "## What's Actually Rendering Your PDF\n\nThe PDF Reader is built on **pdf.js**, Mozilla's open-source PDF rendering engine — the same core technology that powers the PDF viewer built into Firefox. When you open a file, pdf.js parses the PDF's internal structure (fonts, page content streams, embedded images) and draws each page onto an HTML canvas element directly in your browser, essentially re-creating what a dedicated desktop PDF application would show you, but running as JavaScript instead of a native app. Because this all happens locally, there's no upload step between opening a file and seeing it on screen — the reader starts rendering the moment the browser finishes reading the file from disk.\n\nText-based PDFs keep an invisible, precisely-positioned text layer overlaid on top of the rendered page image, which is what makes text selectable and searchable even though what you visually see is a rendered canvas. Scanned PDFs, by contrast, are just pictures of pages with no underlying text layer — you can view and zoom them normally, but there's nothing to select or search until you add a text layer with OCR PDF.\n\n## A Real Walkthrough: Checking a Bank Statement on the Go\n\nSay your bank emails you a password-protected PDF statement and you want to check a recent transaction while you're out, without installing a banking app or a separate PDF reader on your phone. Open the file with FASTPDF's PDF Reader. Since it's encrypted, you'll see a password prompt — type in the password your bank provided (often a PIN or part of your account number), and the reader decrypts and displays the statement right there in your mobile browser. Use the search bar to type the merchant name you're looking for, and the reader jumps straight to the matching line item. Nothing about that password or statement content is sent anywhere outside your phone.\n\n## Tips for a Better Reading Experience\n\n- **Use the search bar instead of scrolling** for any document over a few pages — it's dramatically faster to find a clause, name, or number than paging through manually.\n- **Zoom to fit width on mobile** for comfortable reading of text-heavy documents, and zoom in further for small print like footnotes or fine contract text.\n- **If text won't select, check whether the PDF is scanned.** A quick way to tell: try selecting a word. If nothing highlights, the page is likely an image, and you'd need OCR PDF to add a searchable/selectable text layer.\n\n## Common Mistakes and Limitations\n\nA common point of confusion is assuming the reader can \"save\" a decrypted copy of a password-protected PDF automatically — it doesn't; viewing with a password only decrypts the file for that viewing session in your browser. If you want a permanently unlocked copy to share or re-open without a password, use the separate Unlock PDF tool. Another limitation worth knowing: because rendering is handled by your device rather than a remote server with dedicated resources, extremely large files (deep into the hundreds of megabytes, often scanned books or large design files saved as PDF) can render more slowly or use noticeably more memory on older phones and low-power laptops than on a modern desktop.",
+  "limits": [
+    "Very large PDFs (several hundred megabytes) may render slowly on older or low-memory devices since rendering happens locally.",
+    "Text selection and search only work on PDFs that already contain a text layer — scanned, image-only pages need OCR PDF first.",
+    "Viewing a password-protected PDF decrypts it only for that viewing session; it doesn't save a permanently unlocked file."
+  ],
+  "keywords": ["pdf reader online", "view pdf in browser", "free pdf viewer", "open pdf online", "pdf viewer no download", "read password protected pdf online", "search pdf online"],
+  "related": ["edit-pdf", "ocr-pdf", "unlock-pdf", "protect-pdf"]
+}
